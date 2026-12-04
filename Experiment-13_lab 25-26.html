@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 13 - CSS Box Model & Product Cards</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f6;
+            color: #1e293b;
+            margin: 0;
+            padding: 30px 20px;
+        }
+        .page-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 32px;
+        }
+        .page-header h1 {
+            margin: 0 0 8px;
+            color: #0f172a;
+        }
+        .cards-wrapper {
+            max-width: 1020px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .product-card {
+            display: inline-block;
+            vertical-align: top;
+            width: 300px;
+            min-height: 390px;
+            margin: 14px;
+            padding: 22px;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            text-align: left;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+        }
+        .product-card.featured {
+            border: 3px solid #2563eb;
+            background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+        }
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            background-color: #dbeafe;
+            color: #1d4ed8;
+        }
+        .product-card h2 {
+            margin: 0 0 10px;
+            font-size: 1.3rem;
+            color: #0f172a;
+        }
+        .price {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #0f766e;
+            margin: 12px 0;
+            padding: 8px 0;
+            border-top: 1px dashed #cbd5e1;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+        .features {
+            padding-left: 18px;
+            margin: 12px 0 20px;
+            color: #475569;
+            font-size: 0.92rem;
+        }
+        .features li {
+            margin-bottom: 6px;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 11px;
+            text-align: center;
+            background-color: #1e293b;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .featured .btn {
+            background-color: #2563eb;
+        }
+        .box-model-note {
+            max-width: 940px;
+            margin: 30px auto 0;
+            padding: 20px;
+            background-color: #ffffff;
+            border: 2px dashed #64748b;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-header">
+        <h1>Campus Cloud &amp; Developer Plans</h1>
+        <p>Product &amp; Service Card Layout demonstrating Margin, Padding, Border, Background, Width/Height, and <code>box-sizing: border-box</code></p>
+    </div>
+
+    <div class="cards-wrapper">
+        <div class="product-card">
+            <span class="tag">STARTER</span>
+            <h2>Student Web Hosting</h2>
+            <p>Ideal for hosting static HTML5 &amp; CSS3 lab assignments.</p>
+            <div class="price">Free / Sem</div>
+            <ul class="features">
+                <li>1 GB SSD Storage</li>
+                <li>Free Subdomain</li>
+                <li>HTTPS SSL Certificate</li>
+            </ul>
+            <a href="#" class="btn">Select Starter</a>
+        </div>
+
+        <div class="product-card featured">
+            <span class="tag">MOST POPULAR</span>
+            <h2>Developer Pro Pack</h2>
+            <p>Full-stack sandbox for hackathon and semester projects.</p>
+            <div class="price">&#8377;199 / mo</div>
+            <ul class="features">
+                <li>25 GB NVMe Storage</li>
+                <li>Custom Domain Support</li>
+                <li>24/7 Automated Backups</li>
+            </ul>
+            <a href="#" class="btn">Choose Pro</a>
+        </div>
+
+        <div class="product-card">
+            <span class="tag">TEAM</span>
+            <h2>Hackathon Cluster</h2>
+            <p>Collaborative workspace for up to 5 CSE team members.</p>
+            <div class="price">&#8377;499 / mo</div>
+            <ul class="features">
+                <li>100 GB Shared Storage</li>
+                <li>CI/CD Git Integration</li>
+                <li>Priority Lab Support</li>
+            </ul>
+            <a href="#" class="btn">Get Team Plan</a>
+        </div>
+    </div>
+
+    <div class="box-model-note">
+        <strong>CSS Box Model Applied:</strong> Each card uses <code>box-sizing: border-box</code> with <code>width: 300px</code>, <code>padding: 22px</code>, <code>border: 2px solid</code>, and <code>margin: 14px</code> so borders and padding stay inside the declared 300px width without breaking alignment.
+    </div>
+</body>
+</html>
