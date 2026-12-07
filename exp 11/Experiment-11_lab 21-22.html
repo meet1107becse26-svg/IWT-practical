@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 11 - Inline, Internal & External CSS</title>
+    <!-- Simulated External CSS via data URI so it works standalone while demonstrating <link rel="stylesheet"> -->
+    <link rel="stylesheet" href="data:text/css;charset=utf-8,
+        footer%20%7B%20background-color%3A%20%231e293b%3B%20color%3A%20%23f8fafc%3B%20text-align%3A%20center%3B%20padding%3A%201.25rem%3B%20font-size%3A%200.9rem%3B%20letter-spacing%3A%200.04em%3B%20%7D
+        .ext-badge%20%7B%20display%3A%20inline-block%3B%20background%3A%20%230ea5e9%3B%20color%3A%20%23fff%3B%20padding%3A%200.25rem%200.75rem%3B%20border-radius%3A%20999px%3B%20font-weight%3A%20600%3B%20%7D
+    ">
+    <!-- Internal CSS -->
+    <style>
+        :root {
+            --primary: #1d4ed8;
+            --accent: #0f766e;
+            --bg: #f8fafc;
+            --text: #1e293b;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            padding: 2.5rem 5vw;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0 0 0.5rem;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .container {
+            width: 90%;
+            max-width: 960px;
+            margin: 2rem auto;
+        }
+        .card {
+            background: #ffffff;
+            border-left: 5px solid var(--primary);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+        h2 {
+            color: var(--primary);
+            font-family: Georgia, 'Times New Roman', serif;
+            margin-top: 0;
+            text-decoration: underline;
+            text-underline-offset: 6px;
+        }
+        .unit-demo {
+            background: #eff6ff;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 0.75rem;
+        }
+        .px-text { font-size: 18px; color: #b91c1c; }
+        .em-text { font-size: 1.2em; color: #047857; font-style: italic; }
+        .rem-text { font-size: 1.15rem; color: #6d28d9; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>CSS3 Styling &amp; Typography Showcase</h1>
+        <p style="font-size: 1.1rem; opacity: 0.9; margin: 0;">Chitkara University &bull; Department of CSE &bull; Batch 2026</p>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>1. Three Ways to Apply CSS</h2>
+            <p>This webpage combines <strong>Internal CSS</strong> (in the <code>&lt;style&gt;</code> block), <strong>External CSS</strong> (linked via <code>&lt;link&gt;</code>), and <strong>Inline CSS</strong> (using the <code>style</code> attribute).</p>
+            <p style="color: #b45309; background-color: #fef3c7; padding: 12px 16px; border-left: 4px solid #d97706; border-radius: 4px; font-weight: 600;">
+                This callout box is styled directly with Inline CSS (color, background-color, padding, and border).
+            </p>
+            <p>External stylesheet status: <span class="ext-badge">External CSS Active</span></p>
+        </section>
+
+        <section class="card">
+            <h2>2. CSS Units &amp; Colors Demonstration</h2>
+            <p>CSS supports absolute units (<code>px</code>) and relative units (<code>em</code>, <code>rem</code>, <code>%</code>, <code>vw</code>) alongside HEX, RGB, and HSL color values.</p>
+            <div class="unit-demo">
+                <p class="px-text">Sized using 18px (absolute pixel unit) with HEX color #b91c1c.</p>
+                <p class="em-text">Sized using 1.2em (relative to parent) with italic styling.</p>
+                <p class="rem-text">Sized using 1.15rem (relative to root html element) with bold weight.</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>3. Typography &amp; Text Properties</h2>
+            <p style="text-align: justify; word-spacing: 2px;">
+                Good web typography improves readability across devices. Properties like <code>font-family</code>, <code>line-height</code>, <code>letter-spacing</code>, <code>text-transform</code>, and <code>text-align</code> control visual hierarchy and clarity.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        Submitted by Meet Girdhar (2610991107) &bull; Styled via External CSS Rule
+    </footer>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 12 - CSS Selectors, Specificity & Inheritance</title>
+    <style>
+        /* Inheritance: font-family & color inherited by child elements */
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            color: #1f2937;
+            background-color: #f3f4f6;
+            margin: 0;
+            padding: 24px;
+            line-height: 1.6;
+        }
+
+        /* Element Selector (Specificity: 0,0,1) */
+        h2 {
+            color: #374151;
+            border-bottom: 2px solid #d1d5db;
+            padding-bottom: 6px;
+        }
+
+        /* Class Selector (Specificity: 0,1,0) - overrides element selector */
+        .section-heading {
+            color: #0369a1;
+            border-bottom-color: #0284c7;
+        }
+
+        /* ID Selector (Specificity: 1,0,0) - overrides class and element selectors */
+        #special-heading {
+            color: #7c3aed;
+            border-bottom-color: #7c3aed;
+        }
+
+        #profile-wrapper {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-banner {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+
+        /* Descendant Combinator */
+        .header-banner p {
+            color: #cbd5e1;
+            margin: 4px 0 0;
+        }
+
+        /* Child Combinator (>) */
+        .skills-list > li {
+            background: #e0f2fe;
+            color: #0c4a6e;
+            display: inline-block;
+            padding: 6px 14px;
+            margin: 4px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Attribute Selectors */
+        a[target="_blank"] {
+            color: #059669;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px dashed #059669;
+        }
+        a[href^="mailto:"] {
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        /* Adjacent Sibling Combinator (+) */
+        .note-title + p {
+            background: #fef9c3;
+            border-left: 4px solid #eab308;
+            padding: 10px 14px;
+            border-radius: 4px;
+        }
+
+        .specificity-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+        .specificity-table th, .specificity-table td {
+            border: 1px solid #e5e7eb;
+            padding: 10px;
+            text-align: left;
+        }
+        .specificity-table th {
+            background: #f1f5f9;
+        }
+    </style>
+</head>
+<body>
+    <div id="profile-wrapper">
+        <div class="header-banner">
+            <h1>Meet Girdhar &mdash; Student Profile</h1>
+            <p>Roll No: 2610991107 | Group 12 | B.E. Computer Science &amp; Engineering, Chitkara University</p>
+        </div>
+
+        <h2 class="section-heading">Academic Overview (Styled with Class Selector)</h2>
+        <p>
+            Inherits <code>font-family</code> and base <code>color</code> directly from the <code>body</code> element.
+            Currently pursuing 1st Semester in Computer Science &amp; Engineering.
+        </p>
+
+        <h2 id="special-heading" class="section-heading">Technical Skills (Styled with ID Selector)</h2>
+        <p>Even though this heading has both <code>.section-heading</code> and <code>#special-heading</code>, the ID selector wins due to higher specificity (1,0,0 vs 0,1,0).</p>
+        <ul class="skills-list" style="list-style: none; padding: 0;">
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>C Programming</li>
+            <li>Linux &amp; GCC</li>
+            <li>Problem Solving</li>
+        </ul>
+
+        <h2 class="section-heading">Attribute &amp; Sibling Selectors</h2>
+        <h3 class="note-title">Contact &amp; Links</h3>
+        <p>This paragraph is targeted using the adjacent sibling selector (<code>.note-title + p</code>).</p>
+        <ul>
+            <li>University Email: <a href="mailto:meet1107.becse26@chitkara.edu.in">meet1107.becse26@chitkara.edu.in</a> (matched by <code>a[href^="mailto:"]</code>)</li>
+            <li>University Portal: <a href="https://www.chitkara.edu.in/" target="_blank">Chitkara University Official Website</a> (matched by <code>a[target="_blank"]</code>)</li>
+        </ul>
+
+        <h2 class="section-heading">CSS Specificity Reference</h2>
+        <table class="specificity-table">
+            <thead>
+                <tr>
+                    <th>Selector Type</th>
+                    <th>Example</th>
+                    <th>Specificity Weight</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Inline Style</td><td><code>style="..."</code></td><td>1,0,0,0</td></tr>
+                <tr><td>ID Selector</td><td><code>#special-heading</code></td><td>0,1,0,0</td></tr>
+                <tr><td>Class / Attribute / Pseudo-class</td><td><code>.section-heading</code>, <code>[target="_blank"]</code></td><td>0,0,1,0</td></tr>
+                <tr><td>Element / Pseudo-element</td><td><code>h2</code>, <code>p</code></td><td>0,0,0,1</td></tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

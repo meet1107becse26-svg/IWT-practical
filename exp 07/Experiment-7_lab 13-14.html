@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission Form - Chitkara University</title>
+</head>
+<body background="file:///C:/Users/LENOVO/Downloads/output-onlinepngtools%20(1).png" bgcolor="#E8F5E9" text="#12301A" link="#1B5E20" vlink="#33691E">
+<table width="100%" border="3" cellpadding="6" cellspacing="0" bgcolor="#DDF0DE">
+    <tr>
+        <td width="22%" align="center" bgcolor="#A5D6A7"><b>Chitkara University</b><br>CSE Department</td>
+        <td width="56%" align="center" bgcolor="#1B5E20">
+            <font color="white">
+                <h1>CHITKARA UNIVERSITY</h1>
+                <h3>Online Admission Portal</h3>
+                <u>Student Admission Form</u>
+            </font>
+        </td>
+        <td width="22%" align="center" bgcolor="#A5D6A7"><b>Enter valid</b><br>information in all<br>required fields</td>
+    </tr>
+</table>
+<form>
+<table width="100%" border="2" cellpadding="6" cellspacing="0">
+    <tr bgcolor="#1B5E20">
+        <th width="50%" align="left"><font color="white">Personal and Academic Details</font></th>
+        <th width="50%" align="left"><font color="white">Additional Details and Declaration</font></th>
+    </tr>
+    <tr valign="top" bgcolor="#F4FBF4">
+        <td>
+            <fieldset>
+                <legend><b>Personal Details</b></legend>
+                <table cellpadding="4">
+                    <tr>
+                        <td>Full Name:</td>
+                        <td><input type="text" name="fullname" placeholder="Enter full name" pattern="[A-Za-z ]{3,40}" title="Enter 3 to 40 letters and spaces" minlength="3" maxlength="40" required></td>
+                    </tr>
+                    <tr>
+                        <td>Email Address:</td>
+                        <td><input type="email" name="email" placeholder="example@gmail.com" required></td>
+                    </tr>
+                    <tr>
+                        <td>Password:</td>
+                        <td><input type="password" name="password" minlength="8" maxlength="20" placeholder="Minimum 8 characters" required></td>
+                    </tr>
+                    <tr>
+                        <td>Age:</td>
+                        <td><input type="number" name="age" min="16" max="60" required></td>
+                    </tr>
+                    <tr>
+                        <td>Mobile Number:</td>
+                        <td><input type="tel" name="mobile" pattern="[0-9]{10}" maxlength="10" title="Enter exactly 10 digits" placeholder="10-digit number" required></td>
+                    </tr>
+                    <tr>
+                        <td>Date of Birth:</td>
+                        <td><input type="date" name="dob" required></td>
+                    </tr>
+                    <tr>
+                        <td>Gender:</td>
+                        <td>
+                            <input type="radio" name="gender" value="male" required> Male
+                            <input type="radio" name="gender" value="female"> Female
+                            <input type="radio" name="gender" value="other"> Other
+                        </td>
+                    </tr>
+                </table>
+            </fieldset>
+            <br>
+            <fieldset>
+                <legend><b>Academic Details</b></legend>
+                <table cellpadding="4">
+                    <tr>
+                        <td>Course:</td>
+                        <td>
+                            <select name="course" required>
+                                <option value="">Select Course</option>
+                                <option value="cse">CSE</option>
+                                <option value="ece">ECE</option>
+                                <option value="me">Mechanical</option>
+                                <option value="civil">Civil</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>12th Percentage:</td>
+                        <td><input type="number" name="percentage" min="0" max="100" step="0.01" placeholder="0 to 100" required></td>
+                    </tr>
+                    <tr>
+                        <td>Passing Year:</td>
+                        <td><input type="number" name="year" min="2020" max="2026" required></td>
+                    </tr>
+                    <tr>
+                        <td>Application ID:</td>
+                        <td><input type="text" name="application" pattern="[A-Za-z0-9]{5,12}" minlength="5" maxlength="12" title="Use 5 to 12 letters or digits" required></td>
+                    </tr>
+                </table>
+            </fieldset>
+        </td>
+        <td>
+            <fieldset>
+                <legend><b>Additional Information</b></legend>
+                <p><b>Hobbies:</b></p>
+                <input type="checkbox" name="hobby" value="sports"> Sports
+                <input type="checkbox" name="hobby" value="music"> Music
+                <input type="checkbox" name="hobby" value="coding"> Coding
+                <input type="checkbox" name="hobby" value="reading"> Reading
+                <br><br>
+                <label for="address">Address:</label><br>
+                <textarea id="address" name="address" rows="5" cols="38" maxlength="200" placeholder="Enter your address" required></textarea>
+                <br><br>
+                <label for="photo">Upload Photograph:</label>
+                <input type="file" id="photo" name="photo" accept="image/*" required>
+            </fieldset>
+            <br>
+            <fieldset>
+                <legend><b>Declaration</b></legend>
+                <input type="checkbox" name="declaration" id="declaration" required>
+                <label for="declaration">I declare that all the information provided is correct.</label>
+            </fieldset>
+            <br>
+            <center>
+                <input type="submit" value="Submit Form">
+                &nbsp;&nbsp;
+                <input type="reset" value="Clear Form">
+            </center>
+        </td>
+
+    </tr>
+</table>
+</form>
+
+<table width="100%" border="2" cellpadding="5" cellspacing="0">
+    <tr bgcolor="#1B5E20">
+        <th colspan="3" align="left"><font color="white">Validation Rules Used in This Form</font></th>
+    </tr>
+    <tr bgcolor="#A5D6A7" align="center">
+        <th width="22%">Field</th><th width="53%">Rule</th><th width="25%">HTML5 Attributes</th>
+    </tr>
+    <tr bgcolor="#F4FBF4">
+        <td><b>Full Name</b></td><td>3 to 40 letters and spaces only</td><td align="center">required, pattern, minlength, maxlength</td>
+    </tr>
+    <tr bgcolor="#DDF0DE">
+        <td><b>Email Address</b></td><td>Must be a valid email address</td><td align="center">type="email", required</td>
+    </tr>
+    <tr bgcolor="#F4FBF4">
+        <td><b>Password</b></td><td>8 to 20 characters</td><td align="center">minlength, maxlength, required</td>
+    </tr>
+    <tr bgcolor="#DDF0DE">
+        <td><b>Age</b></td><td>Between 16 and 60</td><td align="center">min, max, required</td>
+    </tr>
+    <tr bgcolor="#F4FBF4">
+        <td><b>Mobile Number</b></td><td>Exactly 10 digits</td><td align="center">pattern, maxlength, required</td>
+    </tr>
+    <tr bgcolor="#DDF0DE">
+        <td><b>12th Percentage</b></td><td>0 to 100, up to 2 decimal places</td><td align="center">min, max, step, required</td>
+    </tr>
+    <tr bgcolor="#F4FBF4">
+        <td><b>Passing Year</b></td><td>Between 2020 and 2026</td><td align="center">min, max, required</td>
+    </tr>
+    <tr bgcolor="#DDF0DE">
+        <td><b>Application ID</b></td><td>5 to 12 letters or digits</td><td align="center">pattern, minlength, maxlength, required</td>
+    </tr>
+</table>
+<table width="100%" border="3" cellpadding="6" cellspacing="0" bgcolor="#1B5E20">
+    <tr>
+        <td align="center">
+            <font color="white">
+                <b>CHITKARA University</b> | Online Admission and Registration Portal<br>
+                &copy; 2026 Chitkara University
+            </font>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
